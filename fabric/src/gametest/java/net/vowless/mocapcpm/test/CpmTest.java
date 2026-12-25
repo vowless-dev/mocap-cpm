@@ -11,9 +11,9 @@ import com.tom.cpm.shared.editor.Editor;
 import com.tom.cpm.shared.editor.Exporter;
 import com.tom.cpm.shared.io.ModelFile;
 import com.tom.cpm.shared.util.ScalingOptions;
-import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
-import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.vowless.mocapcpm.test.harness.FabricClientGameTest;
+import net.vowless.mocapcpm.test.harness.ClientGameTestContext;
+import net.vowless.mocapcpm.test.harness.TestSingleplayerContext;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -31,7 +31,7 @@ public class CpmTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			ctx.waitTicks(100);
 			byte[] model = exportModel(ctx);
 			System.out.println("CPM: model has " + model.length + " bytes");
 			byte[] savedModel = {1, 2, 3};
@@ -174,7 +174,7 @@ public class CpmTest implements FabricClientGameTest
 
 	private static void command(ClientGameTestContext ctx, TestSingleplayerContext world, String command)
 	{
-		world.getServer().runCommand("execute as @a[limit=1] at @s run " + command);
+		world.getServer().runOnServer((server) -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "execute as @a[limit=1] at @s run " + command));
 		ctx.waitTick();
 	}
 
