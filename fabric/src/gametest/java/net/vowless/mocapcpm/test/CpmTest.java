@@ -31,7 +31,7 @@ public class CpmTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientLevel().waitForChunksRender();
 			byte[] model = exportModel(ctx);
 			System.out.println("CPM: model has " + model.length + " bytes");
 			byte[] savedModel = {1, 2, 3};
