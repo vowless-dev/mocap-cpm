@@ -237,7 +237,7 @@ public class ClientGameTestContext
 			{
 				double scale = minecraft.getWindow().getGuiScale();
 				minecraft.screen.mouseClicked(cursorX / scale, cursorY / scale, 0);
-				minecraft.screen.mouseReleased(cursorX / scale, cursorY / scale, 0);
+				if (minecraft.screen != null) minecraft.screen.mouseReleased(cursorX / scale, cursorY / scale, 0);
 			});
 			waitTick();
 		}

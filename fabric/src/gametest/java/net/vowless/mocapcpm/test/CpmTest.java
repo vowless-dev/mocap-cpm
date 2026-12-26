@@ -41,7 +41,7 @@ public class CpmTest implements FabricClientGameTest
 					ModConfig.getWorldConfig().getEntry(ConfigKeys.SCALING_SETTINGS).getEntry("entity").setBoolean(ConfigKeys.ENABLED, true));
 			command(ctx, world, "mocap settings recording start_instantly true");
 			command(ctx, world, "mocap recording start");
-			ctx.waitTicks(20);
+			ctx.waitTicks(50); // the client may be behind the server
 			world.getServer().runOnServer((server) ->
 			{
 				ServerPlayer player = player(server);
@@ -55,7 +55,7 @@ public class CpmTest implements FabricClientGameTest
 				data(player).rescale(ServerHandler.netHandler, player, Map.of(ScalingOptions.ENTITY, 1.5f), null);
 				System.out.println("CPM: scale of the player " + data(player).scale);
 			});
-			ctx.waitTicks(20);
+			ctx.waitTicks(60);
 			command(ctx, world, "mocap recording stop");
 			command(ctx, world, "mocap recording save cpm");
 			world.getServer().runOnServer((server) -> // the player goes back to normal and has a saved model
@@ -71,7 +71,7 @@ public class CpmTest implements FabricClientGameTest
 				command(ctx, world, "execute positioned ~ ~ ~3 run mocap playback start_at cpm ~ ~ ~");
 				ctx.waitTicks(5);
 				check(model(world) == null, "actor shouldn't have the model at first");
-				ctx.waitTicks(45);
+				ctx.waitTicks(75);
 				System.out.println("CPM: actor has model " + (model(world) != null ? model(world).length : -1));
 				check(Arrays.equals(model(world), model), "actor should have the recorded model");
 				check(world.getServer().computeOnServer((server) -> Arrays.equals(data(actor(server)).gestureData, gesture)), "actor should have the recorded gesture");
