@@ -43,10 +43,10 @@ public class TestWorldBuilder
 	{
 		String name = "test_" + System.currentTimeMillis() + "_" + worldCounter++;
 		LevelSettings levelSettings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.EASY,
-				settings.allowCommands, new GameRules(), WorldDataConfiguration.DEFAULT);
+				settings.allowCommands, new GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures()), WorldDataConfiguration.DEFAULT);
 
 		context.executeOnClient((minecraft) -> minecraft.createWorldOpenFlows().createFreshLevel(name, levelSettings, new WorldOptions(1, false, false),
-				(registries) -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+				WorldPresets::createFlatWorldDimensions,
 				new TitleScreen()));
 		context.waitFor((minecraft) -> minecraft.level != null && minecraft.player != null && minecraft.screen == null, 2400);
 		return new TestSingleplayerContext(context);
