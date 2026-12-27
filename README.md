@@ -6,4 +6,4 @@ Needs [Mocap Plus](https://modrinth.com/mod/mocap-plus). Only needed on the serv
 
 ## Building
 
-Put the Mocap Plus and Customizable Player Models jars in `libs/fabric` and `libs/neoforge` and run `gradlew build`. Each Minecraft version is on its own branch.
+Put the Mocap Plus and Customizable Player Models jars in `libs/fabric`, `libs/neoforge` and `libs/forge` and run `gradlew build`. Each Minecraft version is on its own branch.
